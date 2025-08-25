@@ -1,0 +1,22 @@
+flowchart TB
+  A(("Start")) 
+  --> B("List nodes need LLM in <br/> your workflow")
+  --> C("Line them in the <br/>flowchart in order")
+  --> D("Design the following <br/> for each node")
+
+  subgraph LLM
+  LLM1("LLM Node Design")--> E("State") & F("Prompt") & G("RoutingNode")
+  E --> H("To update") 
+  H --> K("add into <br/>messages history")
+  H --> L("update<br/>state property")
+  E --> I("For condition <br/>process")
+  F --> J("Design based on the <br/>current message history")
+  G --> M("Return directions")
+  M --> N("Next node")
+  M --> O("Failed -> END")
+  M --> P("Back to LLM")
+  J --> Q("What's in the<br/> memory history")
+  J --> R("What do I need in<br/> the memory history")
+  end
+
+  D --> LLM1

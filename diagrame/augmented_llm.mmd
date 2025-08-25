@@ -1,0 +1,30 @@
+sequenceDiagram
+actor U as User
+participant N as Node
+participant T as Tool
+participant M as Memory
+
+N ->> M : Load Memory
+M -->> N : Memory Loaded
+N ->> T : Load Tool
+T -->> N : Tool Loaded
+N --> N : Ready
+note right of N: Node is ready to serve
+
+U ->> +N : Send message
+M -->> N : Combine message history
+N -->> -N : Process message
+alt LLM is using tool
+    N ->> T : Call Tool
+    T -->> +N : Tool Response
+    N -->> N : Excute tool
+    note right of N : name2call function is used here
+    create participant NC as name2call
+    N ->> NC: pass tool_calls info
+    destroy NC
+    NC -->> N : excute and return result
+    N -->> -U : return answer
+else LLM is not using Tool call
+    note right of N : LLM have all info to answer
+    N -->> U : return content
+end
